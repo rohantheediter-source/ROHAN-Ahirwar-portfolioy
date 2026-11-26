@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #020305;
+    --bg-obsidian: #050609;
+    --bg-surface: #090B10;
+    --bg-surface-elevated: #0E1118;
+    --text-primary: #F8FAFC;
+    --text-secondary: #A8ADB8;
+    --text-muted: #707785;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --border-specular: rgba(255, 255, 255, 0.22);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: #020305;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #020305;
+    color: #F8FAFC;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Deep Smoked Obsidian Glass Card (evolved darker/deeper from reference) */
+.obsidian-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.012) 24%,
+    rgba(7, 8, 12, 0.96) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.obsidian-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 52px -10px rgba(0, 0, 0, 0.96),
+    0 0 28px rgba(255, 255, 255, 0.045),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Skill Card & Tile Restrained Hover */
+.skill-card {
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.skill-tile {
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.skill-tile:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Project & Certificate Card Refined Hover Elevation */
+.project-card,
+.cert-card {
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover,
+.cert-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 26px 56px -12px rgba(0, 0, 0, 0.98),
+    0 0 30px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+}
+
+/* Contact Interactive Row */
+.contact-row {
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.contact-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Smoked Inner Pill */
+.obsidian-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(10, 12, 17, 0.95) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Platinum Primary CTA Button */
+.btn-platinum {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F8FAFC 0%, #E6E9F0 65%, #D5DAE3 100%);
+  color: #020305;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 24px -4px rgba(255, 255, 255, 0.28),
+    inset 0 1px 1px #FFFFFF;
+  font-weight: 700;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease,
+    box-shadow 0.24s ease,
+    background 0.24s ease;
+}
+
+.btn-platinum:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF1F6 100%);
+  box-shadow:
+    0 0 32px rgba(255, 255, 255, 0.42),
+    inset 0 1px 2px #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-platinum:active {
+  transform: translateY(0) scale(0.985);
+  opacity: 0.92;
+}
+
+/* Smoked Obsidian Glass Secondary Button */
+.btn-obsidian-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
+    rgba(10, 12, 17, 0.98) 100%
+  );
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background 0.24s ease;
+}
+
+.btn-obsidian-glass:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.045) 50%,
+    rgba(14, 17, 24, 0.98) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 22px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.btn-obsidian-glass:active {
+  transform: translateY(0) scale(0.985);
+  opacity: 0.9;
+}
+
+/* Subtle Carbon Matrix Texture */
+.carbon-grid-bg {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle Shimmer Reflection Badge */
+@keyframes shimmerSweep {
+  0% { transform: skewX(-20deg) translateX(-160%); }
+  60%, 100% { transform: skewX(-20deg) translateX(260%); }
+}
+
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  animation: shimmerSweep 5s infinite ease-in-out;
+}
+
+/* Hero Sequential Entrance Animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-name-enter {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0ms;
+}
+
+.hero-subtitle-enter {
+  animation: heroSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 120ms;
+}
+
+.hero-cta-enter {
+  animation: heroFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 260ms;
+}
+
+.hero-delay-badge {
+  animation-delay: 160ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 200ms;
+}
+
+.hero-delay-card {
+  animation-delay: 220ms;
+}
+
+/* Smooth Section & Element Reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-name-enter,
+  .hero-subtitle-enter,
+  .hero-cta-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .shimmer-badge::after {
+    animation: none !important;
+  }
+  .obsidian-card,
+  .skill-card,
+  .skill-tile,
+  .project-card,
+  .cert-card,
+  .contact-row,
+  .btn-platinum,
+  .btn-obsidian-glass,
+  .animate-modal-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Sleek Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #020305;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  border: 1px solid #020305;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
